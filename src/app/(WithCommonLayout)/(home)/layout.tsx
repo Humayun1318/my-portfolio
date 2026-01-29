@@ -19,32 +19,8 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
             {/* mobile nav */}
             <header className="md:hidden">
               <div className="flex h-full flex-col gap-8 space-y-4">
-                <div className="flex h-[50%] flex-col items-center justify-between px-4">
-                  <Image
-                    src={profile}
-                    width={200}
-                    height={200}
-                    priority
-                    className="mt-4 rounded-full object-cover md:mt-auto"
-                    alt="Humayun Kabir"
-                    style={{ background: "transparent" }}
-                  />
-                  <h1 className="mt-4 text-lg font-bold"> I&apos;m Humayun Kabir</h1>
-                  <p className="text-md mt-2">Web Developer</p>
-                  <p className="mt-2 text-center text-sm">
-                    I build accessible, pixel-perfect digital experiences for the web.
-                  </p>
-                  {/* resume viewer modal */}
-                  <div className="mt-4">
-                    <CvViewerModal></CvViewerModal>
-                  </div>
-                </div>
                 <div className="flex h-[50%] flex-col justify-around">
                   <MobileNav />
-                  {/* social media link */}
-                  <div className="flex items-center justify-center">
-                    <SocialMediaLink></SocialMediaLink>
-                  </div>
                 </div>
               </div>
             </header>
@@ -52,8 +28,8 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
             <aside className="fixed hidden h-screen w-[40%] p-8 md:block">
               <div className="flex h-full flex-col gap-8 space-y-4">
                 {/* <BackgroundLines className=""> */}
-                <div className="flex h-[50%] flex-col justify-between">
-                  <Image
+                <div className="flex flex-col justify-center">
+                  {/* <Image
                     src={profile}
                     width={200}
                     height={200}
@@ -61,7 +37,7 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
                     className="w-[30%] rounded-full object-cover"
                     alt="Humayun Kabir"
                     style={{ background: "transparent" }}
-                  />
+                  /> */}
                   <h1 className="mt-4 text-3xl font-bold"> I&apos;m Humayun Kabir</h1>
                   <p className="mt-2 text-lg">Web Developer</p>
                   <p className="mt-2 text-lg">
@@ -72,7 +48,7 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
                     <CvViewerModal></CvViewerModal>
                   </div>
                 </div>
-                <div className="flex h-[50%] flex-col justify-around">
+                <div className="flex flex-col justify-around">
                   <DesktopNav />
                   {/* social media link */}
                   <div className="flex items-center justify-center">

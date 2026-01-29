@@ -42,6 +42,21 @@ export const technicalSkills = [
         color: "bg-green-500",
       },
       {
+        name: "TypeScript",
+        icon: LOGOS.typescript,
+        proficiency: "Strong",
+        level: 85,
+        color: "bg-green-500",
+      },
+      {
+        name: "Next.js",
+        icon: LOGOS.nextjs,
+        proficiency: "Medium",
+        level: 70,
+        color: "bg-blue-500",
+        status: "learning",
+      },
+      {
         name: "React",
         icon: LOGOS.react,
         proficiency: "Strong",
@@ -62,14 +77,7 @@ export const technicalSkills = [
         level: 95,
         color: "bg-green-700",
       },
-      {
-        name: "Next.js",
-        icon: LOGOS.nextjs,
-        proficiency: "Medium",
-        level: 70,
-        color: "bg-blue-500",
-        status: "learning",
-      },
+
       {
         name: "Redux",
         icon: LOGOS.redux,

@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
+
 import Link from "next/link";
-import hk from "../../assets/profile.png";
 import { Button } from "../ui/button";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -12,7 +12,7 @@ export default function Footer() {
           {/* Left Section with Image and Intro */}
           <div className="flex flex-col items-center gap-4 md:flex-row">
             <Image
-              src={hk}
+              src="/favicon.svg"
               alt="Profile"
               width={60}
               height={60}
@@ -20,7 +20,7 @@ export default function Footer() {
             />
             <div>
               <h3 className="text-lg font-semibold">I&rsquo;m Humayun Kabir</h3>
-              <p className="text-sm">Frontend Developer based in Chattogram, Bangladesh.</p>
+              <p className="text-sm">A Developer based in Chattogram, Bangladesh.</p>
             </div>
           </div>
 
@@ -46,7 +46,7 @@ export default function Footer() {
           {/* CTA Button */}
           <div>
             <Link href="/#contact">
-              <Button className="rounded-full px-6 py-2 text-sm font-medium transition hover:bg-gray-200">
+              <Button className="cursor-pointer rounded-full px-6 py-2 text-sm font-medium transition hover:bg-gray-200">
                 Talk with me
               </Button>
             </Link>

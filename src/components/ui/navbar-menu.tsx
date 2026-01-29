@@ -3,7 +3,9 @@
 import type React from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const transition = {
   type: "spring",
@@ -26,8 +28,16 @@ export const MenuItem = ({
   children?: React.ReactNode;
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   return (
-    <div onMouseEnter={() => setActive(item)} className="relative">
+    <div
+      onMouseEnter={() => setActive(item)}
+      className={cn(
+        "relative",
+        item === "Selected Works" ? "hidden md:block" : "",
+        pathname === "/" && item === "Home" ? "hidden" : ""
+      )}
+    >
       <motion.p
         transition={{ duration: 0.3 }}
         className="cursor-pointer text-black hover:opacity-[0.9] dark:text-white"
@@ -46,7 +56,7 @@ export const MenuItem = ({
           transition={transition}
         >
           {active === item && (
-            <div className="absolute top-[calc(100%_+_1.2rem)] left-1/2 -translate-x-1/2 transform pt-4">
+            <div className="absolute top-[calc(100%_+_1.2rem)] left-1/2 -translate-x-1/2 transform">
               <motion.div
                 transition={transition}
                 layoutId="active" // layoutId ensures smooth animation
@@ -77,7 +87,7 @@ export const Menu = ({
   return (
     <nav
       onMouseLeave={() => setActive(null)} // resets the state
-      className="shadow-input relative flex justify-center gap-8 space-x-4 rounded-full border border-transparent bg-white px-8 py-6 dark:border-white/[0.2] dark:bg-black"
+      className="shadow-input relative flex justify-center gap-8 space-x-4 rounded-full border border-transparent bg-white px-4 py-3 dark:border-white/[0.2] dark:bg-black"
     >
       {children}
     </nav>
@@ -85,20 +95,23 @@ export const Menu = ({
 };
 
 export const ProductItem = ({
+  id,
   title,
   description,
-  href,
   src,
   fullstack,
 }: {
+  id: string | number;
   title: string;
   description: string;
-  href: string;
   src: string;
   fullstack: string | undefined;
 }) => {
   return (
-    <a href={href} className="flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
+    <Link
+      href={`/projects/${id}`}
+      className="flex flex-col space-y-2 hover:underline sm:flex-row sm:space-y-0 sm:space-x-2"
+    >
       <Image
         src={src || "/placeholder.svg"}
         width={140}
@@ -115,7 +128,7 @@ export const ProductItem = ({
           {description}
         </p>
       </div>
-    </a>
+    </Link>
   );
 };
 

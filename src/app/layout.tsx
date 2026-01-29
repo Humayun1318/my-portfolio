@@ -12,7 +12,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Humayun Kabir | Front End Engineer",
+    default: "Humayun Kabir | Web Developer",
     template: "%s | Humayun Kabir",
   },
   description: "I build accessible, pixel-perfect digital experiences for the web.",

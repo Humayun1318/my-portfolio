@@ -16,9 +16,12 @@ export default function Experience() {
         className="mb-8 text-center"
       >
         <p className="text-muted-foreground text-lg leading-relaxed">
-          My academic and personal projects form the foundation of my experience, and having
+          {/* My academic and personal projects form the foundation of my experience, and having
           recently graduated, I am eager to gain professional experience in a{" "}
-          <span className="text-foreground font-semibold">dynamic environment</span>.
+          <span className="text-foreground font-semibold">dynamic environment</span>. */}
+          My experience spans both frontend and backend development, along with leadership roles in
+          project coordination. I focus on building scalable, performant applications while
+          continuously growing as a software engineer.
         </p>
       </motion.div>
 
@@ -34,7 +37,7 @@ export default function Experience() {
             className="w-full"
           >
             {/* Experience Card */}
-            <div className="bg-card w-full rounded-xl border p-4 shadow-sm transition-all hover:shadow-md">
+            <div className="bg-card w-full rounded-xl p-4 shadow-sm transition-all hover:shadow-md">
               <div className="flex items-start gap-3">
                 <div className="bg-primary/10 mt-1 flex h-10 w-10 items-center justify-center rounded-lg p-2">
                   <Briefcase className="text-primary h-5 w-5" />
