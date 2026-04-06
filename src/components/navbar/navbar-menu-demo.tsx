@@ -32,7 +32,7 @@ export default function Navbar({ className }: { className?: string }) {
           <MenuItem setActive={setActive} active={active} item="Selected Works">
             <div className="grid grid-cols-1 gap-10 p-4 text-sm md:grid-cols-2">
               {projects
-                ?.slice(-4)
+                ?.slice(3, 7)
                 .reverse()
                 .map((p) => (
                   <ProductItem

@@ -3,8 +3,6 @@ import { CvViewerModal } from "@/components/home/leftPart/cvViewerModal/CvViewer
 import SocialMediaLink from "@/components/home/leftPart/socialMediaLink/SocialMediaLink";
 import { MobileNav } from "@/components/mobile-nav";
 import { ActiveSectionProvider } from "@/context/active-section";
-import Image from "next/image";
-import profile from "../../../assets/profile.png";
 import { HashTitleHandler } from "@/components/hash-title-handler";
 import { Suspense } from "react";
 import RootLoading from "@/components/RootLoading";

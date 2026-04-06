@@ -488,4 +488,72 @@ export const projects: IProject[] = [
       },
     ],
   },
+  {
+    id: 8,
+    title: "Finance Dashboard",
+    description:
+      "A role-based financial dashboard with analytics, transaction management, and data export capabilities.",
+    content:
+      "Developed a modern finance dashboard using React and TypeScript, focusing on clean architecture and user experience. This project was built as a screening assessment where the requirement was to implement simple CRUD operations using LocalStorage instead of a backend. It includes role-based access control (Admin/Viewer), transaction management, advanced filtering and sorting, and data visualization with charts. A mock API layer with simulated delays was used to mimic real-world asynchronous operations, making the application ready for future backend integration.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Finance Dashboard",
+      "LocalStorage",
+      "CRUD Operations",
+      "RBAC",
+      "Data Visualization",
+      "Recharts",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    image: "https://i.ibb.co.com/BKgdZP4z/Screenshot-2026-04-06-170859.png",
+    slug: "finance-dashboard",
+    liveUrl: "https://finance-dashboard-ruby-ten-70.vercel.app/",
+    githubUrl: "https://github.com/Humayun1318/Finance-Dashboard",
+    liveApi: "",
+    backendUrl: "",
+    features: [
+      "Role-based access control (Admin & Viewer)",
+      "Transaction management (Create, Update, Delete)",
+      "Advanced filtering, sorting, and search functionality",
+      "CSV and JSON export with applied filters",
+      "Interactive charts for financial insights",
+      "Dark/Light mode with persistent theme",
+      "Responsive dashboard design",
+      "Mock API with simulated delay",
+      "LocalStorage-based data persistence",
+      "Clean and modular architecture",
+    ],
+    techStack: [
+      {
+        name: "TypeScript",
+        icon: techStackLogos.typeScript,
+      },
+      {
+        name: "React",
+        icon: techStackLogos.reactJs,
+      },
+      {
+        name: "Vite",
+        icon: techStackLogos.vite,
+      },
+      {
+        name: "Tailwind CSS",
+        icon: techStackLogos.tailwind,
+      },
+      {
+        name: "shadcn/ui",
+        icon: techStackLogos.shadcnUi,
+      },
+      {
+        name: "Recharts",
+        icon: techStackLogos.recharts,
+      },
+      {
+        name: "Context API",
+        icon: techStackLogos.reactJs,
+      },
+    ],
+  },
 ];
