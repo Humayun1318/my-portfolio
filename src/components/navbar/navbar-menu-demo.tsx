@@ -4,6 +4,7 @@ import { HoveredLink, Menu, MenuItem, ProductItem } from "@/components/ui/navbar
 import { cn } from "@/lib/utils";
 import { projects } from "@/lib/data/projects";
 import { usePathname, useRouter } from "next/navigation";
+import { pickByIndexes } from "@/utils";
 
 export default function Navbar({ className }: { className?: string }) {
   const [active, setActive] = useState<string | null>(null);
@@ -13,6 +14,8 @@ export default function Navbar({ className }: { className?: string }) {
   const handleNavItem = (navItem: string) => {
     router.push(`/#${navItem}`);
   };
+
+  const result = pickByIndexes(projects, [9, 5, 6, 7]);
   return (
     <div
       className={cn("fixed inset-x-0 top-4 z-30 mx-auto w-[20%] md:w-[32%] xl:w-[20%]", className)}
@@ -31,12 +34,10 @@ export default function Navbar({ className }: { className?: string }) {
 
           <MenuItem setActive={setActive} active={active} item="Selected Works">
             <div className="grid grid-cols-1 gap-10 p-4 text-sm md:grid-cols-2">
-              {projects
-                ?.slice(3, 7)
-                .reverse()
-                .map((p) => (
+              {result
+                ?.reverse().map((p) => (
                   <ProductItem
-                    key={p.id}
+                    key={p?.id}
                     id={p?.id}
                     title={p?.title}
                     src={p?.image}

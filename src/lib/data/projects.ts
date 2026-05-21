@@ -40,6 +40,21 @@ const techStackLogos = {
   redux: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg",
   nextJs: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
   shadcnUi: "https://refine.ams3.cdn.digitaloceanspaces.com/blog/2024-03-19-ts-shadcn/social.png",
+  vercel:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",
+
+  passportJs:
+    "https://www.passportjs.org/images/logo.svg",
+
+  zod:
+    "https://zod.dev/icon.png?39fe259ddd7f4224",
+
+  reactHookForm:
+    "https://react-hook-form.com/images/logo/react-hook-form-logo-only.svg",
+
+  axios:
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/axios/axios-plain.svg",
+  nodeCron: "https://avatars.githubusercontent.com/u/43762977?s=200&v=4"
 };
 
 export const projects: IProject[] = [
@@ -556,4 +571,87 @@ export const projects: IProject[] = [
       },
     ],
   },
+  {
+    id: 9,
+    title: "Expense Tracker",
+    description:
+      "A full-stack personal finance management system with dual-role dashboards, automated recurring transaction processing via cron job, and Google OAuth 2.0 authentication.",
+    content:
+      "Built a production-ready full-stack expense tracking platform using React 19, TypeScript, and Express with MongoDB. The backend follows a strict clean modular architecture — every domain (user, category, transaction, recurrence) is a self-contained module with its own constants, interface, Mongoose model, Zod validation, service, controller, and route. Authentication supports both email/password via Passport Local strategy and Google OAuth 2.0. The most technically distinct feature is the automated recurring transaction processor — a node-cron job that runs daily at 00:05, queries due recurrences via a compound index, creates transactions atomically, and advances schedules only after a successful write for natural retry safety. The frontend uses RTK Query with providesTags/invalidatesTags for automatic cache invalidation across 11 dashboard pages, and React Hook Form with Zod for type-safe form validation. A custom CLI scaffold script generates a full 7-file module boilerplate from a single terminal prompt.",
+
+    tags: [
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Redux Toolkit",
+      "RTK Query",
+      "Passport.js",
+      "Google OAuth 2.0",
+      "JWT",
+      "node-cron",
+      "Zod",
+      "React Hook Form",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Radix UI",
+      "Vite",
+      "REST API",
+      "RBAC",
+      "Cron Job",
+      "Full Stack",
+      "Bun",
+      "bcrypt",
+      "Axios",
+      "React Router v7",
+    ],
+
+    image: "https://i.ibb.co.com/L2Q7vCS/Screenshot-2026-05-21-210639.png",
+    slug: "personal-expense-tracker",
+    liveUrl: "https://finance-tracking-client.vercel.app",
+    githubUrl: "https://github.com/Humayun1318/web-development-bootcamp-may-2026/tree/main/Humayun1318/Frontend",
+    liveApi: "https://expense-tracker-lemon-mu-31.vercel.app/api/v1",
+    backendUrl: "https://github.com/Humayun1318/web-development-bootcamp-may-2026/tree/main/Humayun1318/Backend",
+
+    features: [
+      "Email/Password and Google OAuth 2.0 authentication via Passport.js",
+      "Role-based access control (Admin / User) with protected route guards",
+      "25+ REST API endpoints across 5 modules with Zod validation",
+      "Automated cron job for recurring transaction processing (daily at 00:05)",
+      "4 recurrence frequencies: daily, weekly, monthly, yearly with custom interval",
+      "Two-tier category system: immutable system-seeded + user-created custom",
+      "9-parameter transaction filtering: type, category, date range, amount range, tags, full-text search",
+      "RTK Query with cache invalidation across 11 dashboard pages",
+      "Admin panel: analytics, user management (suspend/ban/activate), cron job trigger",
+      "Google-only account support with Set Password flow",
+      "Account deletion with email confirmation guard",
+      "Multi-currency and timezone support at user level",
+      "Dark/Light theme toggle with next-themes",
+      "Custom CLI scaffold script to generate full module boilerplate",
+      "Soft-delete pattern on categories to preserve transaction history integrity",
+      "Fully responsive mobile-first design with shadcn/ui",
+    ],
+    techStack: [
+      { name: "React 19", icon: techStackLogos.reactIcon },
+      { name: "TypeScript", icon: techStackLogos.typeScript },
+      { name: "Node.js", icon: techStackLogos.nodeJs },
+      { name: "Express", icon: techStackLogos.expressJs },
+      { name: "MongoDB", icon: techStackLogos.mongodb },
+      { name: "Mongoose", icon: techStackLogos.mongoose },
+      { name: "Redux Toolkit", icon: techStackLogos.redux },
+      { name: "Tailwind CSS", icon: techStackLogos.tailwind },
+      { name: "Passport.js", icon: techStackLogos.passportJs },
+      { name: "Zod", icon: techStackLogos.zod },
+      { name: "React Hook Form", icon: techStackLogos.reactHookForm },
+      { name: "Vite", icon: techStackLogos.vite },
+      { name: "shadcn/ui", icon: techStackLogos.shadcnUi },
+      { name: "JWT", icon: techStackLogos.jwt },
+      { name: "node-cron", icon: techStackLogos.nodeCron },
+      { name: "Axios", icon: techStackLogos.axios },
+      { name: "React Router v7", icon: techStackLogos.reactRouter },
+      { name: "Vercel", icon: techStackLogos.vercel },
+    ],
+  }
 ];
