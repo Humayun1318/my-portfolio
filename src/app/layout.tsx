@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+// @ts-ignore: side-effect CSS import without type declarations
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider/theme-provider";
 import { ToastContainer } from "react-toastify";
 import { Inter } from "next/font/google";
+// @ts-ignore: side-effect CSS import without type declarations
 import "aos/dist/aos.css";
 const inter = Inter({
   subsets: ["latin"],
@@ -33,8 +35,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}

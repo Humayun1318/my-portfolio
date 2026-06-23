@@ -6,6 +6,9 @@ import { ActiveSectionProvider } from "@/context/active-section";
 import { HashTitleHandler } from "@/components/hash-title-handler";
 import { Suspense } from "react";
 import RootLoading from "@/components/RootLoading";
+import Image from "next/image";
+import profile from "@/assets/cover.png";
+import profile2 from "@/assets/up.png";
 
 const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -27,17 +30,30 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
               <div className="flex h-full flex-col gap-8 space-y-4">
                 {/* <BackgroundLines className=""> */}
                 <div className="flex flex-col justify-center">
-                  {/* <Image
-                    src={profile}
-                    width={200}
-                    height={200}
-                    priority
-                    className="w-[30%] rounded-full object-cover"
-                    alt="Humayun Kabir"
-                    style={{ background: "transparent" }}
-                  /> */}
+                  <div className="relative w-full h-[180px]">
+                    <div className="relative w-full overflow-hidden">
+                      <Image
+                        src={profile}
+                        priority
+                        className="w-full object-cover rounded-2xl"
+                        alt="Humayun Kabir"
+                        style={{ background: "transparent" }}
+                      />
+                    </div>
+                    <div className="absolute rounded-l-2xl h-full w-[33%] left-0 top-1/2 z-10 -translate-y-1/2 overflow-hidden bg-white/90 shadow-xl dark:border-slate-900 dark:bg-slate-950/90">
+                      <Image
+                        src={profile2}
+            
+                        alt="Humayun Kabir portrait"
+                        
+                        className="object-cover"
+                        priority
+                        style={{ background: "transparent" }}
+                      />
+                    </div>
+                  </div>
                   <h1 className="mt-4 text-3xl font-bold"> I&apos;m Humayun Kabir</h1>
-                  <p className="mt-2 text-lg">Web Developer</p>
+                  <p className="mt-2 text-lg">Full-Stack Web Developer</p>
                   <p className="mt-2 text-lg">
                     I build accessible, pixel-perfect digital experiences for the web.
                   </p>

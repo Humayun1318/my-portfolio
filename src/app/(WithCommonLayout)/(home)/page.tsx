@@ -56,14 +56,18 @@ const HomePage = () => {
         <div className="mx-auto max-w-5xl md:px-8">
           <HoverEffect items={education} />
         </div>
-        <div>
+        {/* <div>
           <SkillsSection />
-        </div>
+        </div> */}
       </AnimatedSection>
 
       <AnimatedSection id="experience" delay={0.3}>
         <h2 className="mb-6 text-3xl font-bold">Experience</h2>
         <Experience />
+
+        <div>
+          <SkillsSection />
+        </div>
       </AnimatedSection>
 
       <AnimatedSection id="projects" delay={0.4}>
