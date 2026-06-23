@@ -3,12 +3,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider/theme-provider";
 import { ToastContainer } from "react-toastify";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 // @ts-ignore: side-effect CSS import without type declarations
 import "aos/dist/aos.css";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -31,7 +38,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
       <body
-        className={`${inter.className} bg-background mx-auto min-h-screen max-w-[1600px] antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} bg-background mx-auto min-h-screen max-w-[1600px] antialiased`}
       >
         <ThemeProvider
           attribute="class"

@@ -8,67 +8,79 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 export default function TechnicalSkills() {
   return (
-    <div className="bg-card rounded-2xl p-4 shadow-md">
-      <div className="mb-8 flex items-center gap-4">
-        <Code className="text-primary h-8 w-8" />
-        <h3 className="text-2xl font-bold">Technical Proficiencies</h3>
+    <div className="rounded-2xl p-0">
+      <div className="mb-6 flex items-center gap-3">
+        <div className="p-2 rounded-lg bg-primary/10">
+          <Code className="text-primary h-6 w-6" />
+        </div>
+        <h3 className="text-xl font-bold tracking-tight">Technical Proficiencies</h3>
       </div>
 
       <div className="space-y-6">
-        {technicalSkills.map((category) => (
-          <div key={category.name} className="space-y-4">
-            <div className="flex items-center gap-3 border-b pb-3">
-              <category.icon className="text-primary h-6 w-6" />
-              <h4 className="text-lg font-semibold">{category.name}</h4>
+        {technicalSkills.map((category, catIndex) => (
+          <motion.div
+            key={category.name}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: catIndex * 0.05 }}
+            className="space-y-4"
+          >
+            <div className="flex items-center gap-2 pb-3">
+              <category.icon className="text-primary h-5 w-5" />
+              <h4 className="text-base font-semibold">{category.name}</h4>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              {category.items.map((skill) => (
-                <SkillItem key={skill.name} skill={skill} />
+            <div className="grid grid-cols-2 gap-3">
+              {category.items.map((skill, skillIndex) => (
+                <SkillItem key={skill.name} skill={skill} index={skillIndex} />
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
   );
 }
 
-function SkillItem({ skill }: { skill: any }) {
+function SkillItem({ skill, index }: { skill: any; index: number }) {
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="bg-muted/10 rounded-lg p-4">
-            <div className="mb-2 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={skill.icon}
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 rounded-sm"
-                />
-                <span className="font-medium break-all">{skill.name}</span>
-              </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: index * 0.02 }}
+            className="group bg-muted/30 hover:bg-primary/10 dark:bg-muted/10 dark:hover:bg-primary/5 rounded-xl p-3.5 transition-all duration-300 cursor-help border border-transparent hover:border-primary/30"
+          >
+            <div className="mb-2 flex items-center gap-2">
+              <Image
+                src={skill.icon}
+                alt={skill.name}
+                width={20}
+                height={20}
+                className="h-5 w-5 rounded-sm"
+              />
+              <span className="font-medium text-xs sm:text-sm truncate group-hover:text-primary transition-colors">{skill.name}</span>
             </div>
-            <div className="bg-muted relative h-2 w-full rounded-full">
+            <div className="bg-muted/50 dark:bg-muted/20 relative h-1.5 w-full rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${skill.level}%` }}
-                className={`absolute h-full rounded-full ${skill.color}`}
+                transition={{ delay: 0.3, duration: 0.8 }}
+                className={`absolute h-full rounded-full bg-gradient-to-r ${skill.color}`}
               />
             </div>
-            <div className="text-muted-foreground mt-1 text-right text-xs">{skill.proficiency}</div>
-          </div>
+            <div className="text-muted-foreground mt-1.5 text-right text-xs">{skill.proficiency}</div>
+          </motion.div>
         </TooltipTrigger>
-        <TooltipContent>
+        <TooltipContent className="z-50">
           {skill.status === "learning" ? (
-            <span className="rounded-full bg-yellow-100 px-2 py-1 text-xs text-yellow-600">
+            <span className="rounded-full bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-2 py-1 text-xs font-medium">
               Learning
             </span>
           ) : (
-            <span className="">{skill.proficiency}</span>
+            <span className="text-foreground text-xs">{skill.proficiency}</span>
           )}
         </TooltipContent>
       </Tooltip>

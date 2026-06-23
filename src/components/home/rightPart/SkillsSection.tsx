@@ -10,13 +10,15 @@ export default function SkillsSection() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-16 text-center"
+        className="mb-12"
       >
-        <h2 className="from-primary bg-gradient-to-r to-blue-600 bg-clip-text text-4xl font-bold tracking-tight text-transparent">
-          Professional Expertise
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">
+          <span className="from-primary via-violet-500 to-blue-600 bg-gradient-to-r bg-clip-text text-transparent">
+            Professional Expertise
+          </span>
         </h2>
-        <p className="text-muted-foreground mt-4 text-lg">
-          Holistic combination of technical skills and collaborative capabilities
+        <p className="text-muted-foreground text-lg max-w-2xl">
+          Holistic combination of technical excellence, design-focused development, and strong collaboration skills.
         </p>
       </motion.div>
 

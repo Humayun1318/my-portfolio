@@ -44,57 +44,67 @@ export function ContactForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-11/12 rounded-none p-4 md:rounded-2xl md:p-8 dark:border-gray-700 dark:bg-gray-800">
-      <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">Contact Me</h2>
-      <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-        Please fill out the form below to get in touch with me.
-      </p>
+    <div className="mx-auto w-full max-w-11/12 rounded-2xl p-6 md:p-8 bg-card/50 backdrop-blur-sm border border-border/50 hover:border-primary/30 shadow-sm transition-all duration-300 dark:bg-card/30 dark:border-border/30">
+      <div className="mb-6">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground">Get in Touch</h2>
+        <p className="mt-2 text-muted-foreground">
+          Have a question or want to collaborate? I&apos;d love to hear from you. Drop me a message below.
+        </p>
+      </div>
 
-      <form className="my-8 space-y-5" onSubmit={handleSubmit}>
+      <form className="space-y-6" onSubmit={handleSubmit}>
         <LabelInputContainer>
-          <Label htmlFor="firstname">Your name:</Label>
-          <Input id="firstname" placeholder="Tyler" type="text" />
-          {error === "Name" && <p className="text-sm text-red-500">Name is required</p>}
+          <Label htmlFor="firstname" className="text-base font-medium">
+            Your Name
+          </Label>
+          <Input
+            id="firstname"
+            placeholder="John Doe"
+            type="text"
+            className="mt-2"
+          />
+          {error === "Name" && <p className="text-sm text-destructive mt-1">Name is required</p>}
         </LabelInputContainer>
 
         <LabelInputContainer>
-          <Label htmlFor="message">Message</Label>
+          <Label htmlFor="email" className="text-base font-medium">
+            Email Address
+          </Label>
+          <Input
+            id="email"
+            placeholder="john@example.com"
+            type="email"
+            className="mt-2"
+          />
+          {error === "Mail" && <p className="text-sm text-destructive mt-1">Email is required</p>}
+        </LabelInputContainer>
+
+        <LabelInputContainer>
+          <Label htmlFor="message" className="text-base font-medium">
+            Message
+          </Label>
           <Textarea
             id="message"
-            placeholder="Enter your message..."
-            rows={4}
-            className="font-medium" // Add custom classes
+            placeholder="Tell me about your project or question..."
+            rows={5}
+            className="mt-2"
           />
-          {error === "Message" && <p className="text-sm text-red-500">Message is required</p>}
-        </LabelInputContainer>
-        <LabelInputContainer className="mt-4 mb-4">
-          <Label htmlFor="email">Email Address</Label>
-          <Input id="email" placeholder="projectmayhem@fc.com" type="email" />
-          {error === "Mail" && <p className="text-sm text-red-500">Email is required</p>}
+          {error === "Message" && <p className="text-sm text-destructive mt-1">Message is required</p>}
         </LabelInputContainer>
 
         <Button
-          className="group/btn relative mt-8 block h-10 w-full cursor-pointer rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_#27272a_inset,0px_-1px_0px_0px_#27272a_inset]"
+          className="w-full h-11 mt-6 text-base font-semibold"
           type="submit"
+          size="lg"
         >
-          Submit &rarr;
-          <BottomGradient />
+          Send Message
         </Button>
 
-        <div className="my-8 h-[1px] w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent dark:via-neutral-700" />
+        <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
       </form>
     </div>
   );
 }
-
-const BottomGradient = () => {
-  return (
-    <>
-      <span className="absolute inset-x-0 -bottom-px block h-px w-full bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 transition duration-500 group-hover/btn:opacity-100" />
-      <span className="absolute inset-x-10 -bottom-px mx-auto block h-px w-1/2 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 blur-sm transition duration-500 group-hover/btn:opacity-100" />
-    </>
-  );
-};
 
 const LabelInputContainer = ({
   children,
@@ -102,6 +112,6 @@ const LabelInputContainer = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => {
-  return <div className={cn("flex w-full flex-col space-y-2", className)}>{children}</div>;
-};
+}) => (
+  <div className={cn("w-full flex flex-col space-y-2", className)}>{children}</div>
+);

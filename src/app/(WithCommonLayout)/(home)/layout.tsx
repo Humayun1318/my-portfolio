@@ -29,7 +29,7 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
             <aside className="fixed hidden h-screen w-[40%] p-8 md:block">
               <div className="flex h-full flex-col gap-8 space-y-4">
                 {/* <BackgroundLines className=""> */}
-                <div className="flex flex-col justify-center">
+                <div className="flex flex-col justify-center space-y-4">
                   <div className="relative w-full h-[180px]">
                     <div className="relative w-full overflow-hidden">
                       <Image
@@ -43,22 +43,22 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
                     <div className="absolute rounded-l-2xl h-full w-[33%] left-0 top-1/2 z-10 -translate-y-1/2 overflow-hidden bg-white/90 shadow-xl dark:border-slate-900 dark:bg-slate-950/90">
                       <Image
                         src={profile2}
-            
                         alt="Humayun Kabir portrait"
-                        
                         className="object-cover"
                         priority
                         style={{ background: "transparent" }}
                       />
                     </div>
                   </div>
-                  <h1 className="mt-4 text-3xl font-bold"> I&apos;m Humayun Kabir</h1>
-                  <p className="mt-2 text-lg">Full-Stack Web Developer</p>
-                  <p className="mt-2 text-lg">
-                    I build accessible, pixel-perfect digital experiences for the web.
-                  </p>
+                  <div className="space-y-2">
+                    <h1 className="text-3xl md:text-4xl font-bold tracking-tight">I&apos;m Humayun Kabir</h1>
+                    <p className="text-lg font-semibold text-primary">Full-Stack Web Developer</p>
+                    <p className="text-base text-muted-foreground leading-relaxed">
+                      I build accessible, pixel-perfect digital experiences for the web.
+                    </p>
+                  </div>
                   {/* resume viewer modal */}
-                  <div className="mt-4">
+                  <div className="pt-2">
                     <CvViewerModal></CvViewerModal>
                   </div>
                 </div>
@@ -75,7 +75,7 @@ const HomePageLayout = ({ children }: { children: React.ReactNode }) => {
             {/* Main Content */}
             {/* <BackgroundBeamsWithCollision> */}
             <main className="w-full md:ml-[40%] md:w-[60%]">
-              <div className="space-y-8 py-2 md:py-6">{children}</div>
+              <div className="space-y-16 py-2 md:py-8 px-2 md:px-6">{children}</div>
             </main>
             {/* </BackgroundBeamsWithCollision> */}
           </div>
